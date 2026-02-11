@@ -6,7 +6,7 @@ import {
   analyzeOrder,
   getAnalysisSummary,
   exportToExcel,
-  setPublishers,
+  setAllPublishers,
 } from "@/lib/wonka-logic";
 import { OrderItem } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -37,19 +37,21 @@ export default function Dashboard() {
   useEffect(() => {
     async function loadPublishers() {
       try {
-        const res = await fetch("/api/publishers");
-        if (!res.ok) throw new Error("API error");
-        const data = await res.json();
-        if (data.publishers && data.publishers.length > 0) {
-          const names: string[] = [];
-          data.publishers.forEach((p: any) => {
-            names.push(p.name);
-            if (p.variations && Array.isArray(p.variations)) {
-              names.push(...p.variations);
-            }
-          });
-          setPublishers(names);
-          setPublisherCount(data.publishers.length);
+        const [wonkaRes, allRes] = await Promise.all([
+          fetch("/api/publishers"),
+          fetch("/api/all-publishers"),
+        ]);
+        if (!wonkaRes.ok || !allRes.ok) throw new Error("API error");
+        const wonkaData = await wonkaRes.json();
+        const allData = await allRes.json();
+        if (allData.publishers && allData.publishers.length > 0) {
+          setAllPublishers(
+            allData.publishers.map((p: any) => ({
+              name: p.name,
+              inWonka: p.inWonka,
+            }))
+          );
+          setPublisherCount(wonkaData.publishers?.length || 0);
           setDbStatus("connected");
         } else {
           setDbStatus("fallback");
@@ -157,7 +159,7 @@ export default function Dashboard() {
                 className="text-xs gap-1.5 bg-green-50 text-green-700 border-green-200"
               >
                 <CheckCircle2 className="w-3 h-3" />
-                {publisherCount} uitgevers (DB)
+                {publisherCount} Wonka uitgevers
               </Badge>
             )}
             {dbStatus === "fallback" && (

@@ -2,34 +2,70 @@ import { OrderItem, WONKA_PUBLISHERS, AnalysisSummary } from "./types";
 import * as XLSX from "xlsx";
 import Fuse from "fuse.js";
 
-let dynamicPublishers: string[] = [];
-let fuseInstance: Fuse<string> | null = null;
+interface PublisherRecord {
+  name: string;
+  inWonka: boolean;
+}
 
-export function setPublishers(publishers: string[]) {
-  dynamicPublishers = publishers;
+let allPublishers: PublisherRecord[] = [];
+let fuseInstance: Fuse<PublisherRecord> | null = null;
+
+export function setAllPublishers(publishers: PublisherRecord[]) {
+  allPublishers = publishers;
   fuseInstance = null;
 }
 
-function getFuse(): Fuse<string> {
+export function setPublishers(publishers: string[]) {
+  setAllPublishers(publishers.map(name => ({ name, inWonka: true })));
+}
+
+function getFuse(): Fuse<PublisherRecord> {
   if (!fuseInstance) {
-    const allPublishers = dynamicPublishers.length > 0 ? dynamicPublishers : WONKA_PUBLISHERS;
-    fuseInstance = new Fuse(allPublishers, {
-      includeScore: true,
-      threshold: 0.4,
-    });
+    if (allPublishers.length > 0) {
+      fuseInstance = new Fuse(allPublishers, {
+        keys: ["name"],
+        includeScore: true,
+        threshold: 0.3,
+      });
+    } else {
+      const fallback = WONKA_PUBLISHERS.map(name => ({ name, inWonka: true }));
+      fuseInstance = new Fuse(fallback, {
+        keys: ["name"],
+        includeScore: true,
+        threshold: 0.3,
+      });
+    }
   }
   return fuseInstance;
 }
 
 export const isWonkaPublisher = (publisherName: string): boolean => {
   if (!publisherName) return false;
-  const allPublishers = dynamicPublishers.length > 0 ? dynamicPublishers : WONKA_PUBLISHERS;
 
   const normalized = publisherName.toLowerCase().trim();
-  if (allPublishers.some((p) => p.toLowerCase() === normalized)) return true;
 
-  const results = getFuse().search(publisherName);
-  return results.length > 0;
+  if (allPublishers.length > 0) {
+    const exactMatch = allPublishers.find(
+      (p) => p.name.toLowerCase() === normalized
+    );
+    if (exactMatch) return exactMatch.inWonka;
+
+    const results = getFuse().search(publisherName);
+    if (results.length > 0 && results[0].score !== undefined && results[0].score < 0.3) {
+      return results[0].item.inWonka;
+    }
+
+    return false;
+  }
+
+  if (WONKA_PUBLISHERS.some((p) => p.toLowerCase() === normalized)) return true;
+
+  const fallbackFuse = new Fuse(WONKA_PUBLISHERS, {
+    includeScore: true,
+    threshold: 0.3,
+  });
+  const results = fallbackFuse.search(publisherName);
+  return results.length > 0 && results[0].score !== undefined && results[0].score < 0.3;
 };
 
 export const analyzeOrder = (file: File): Promise<OrderItem[]> => {

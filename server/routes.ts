@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { getWonkaPublishers, testRetoolConnection } from "./retool-db";
+import { getWonkaPublishers, getAllPublishers, testRetoolConnection } from "./retool-db";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -10,6 +10,18 @@ export async function registerRoutes(
   app.get("/api/publishers", async (_req, res) => {
     try {
       const publishers = await getWonkaPublishers();
+      res.json({ publishers });
+    } catch (error: any) {
+      res.status(500).json({
+        message: "Kon de uitgeverslijst niet ophalen uit de database.",
+        error: error.message,
+      });
+    }
+  });
+
+  app.get("/api/all-publishers", async (_req, res) => {
+    try {
+      const publishers = await getAllPublishers();
       res.json({ publishers });
     } catch (error: any) {
       res.status(500).json({
