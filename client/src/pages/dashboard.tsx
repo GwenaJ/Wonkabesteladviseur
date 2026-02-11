@@ -102,6 +102,17 @@ export default function Dashboard() {
     );
   };
 
+  const handleChangeQuantity = (id: string, quantity: number) => {
+    setItems((prev) =>
+      prev.map((item) => {
+        if (item.id === id) {
+          return { ...item, suggestedQuantity: quantity, accepted: true };
+        }
+        return item;
+      })
+    );
+  };
+
   const handleDownload = () => {
     try {
       exportToExcel(items, originalFileName);
@@ -290,6 +301,7 @@ export default function Dashboard() {
                 <ResultsTable
                   items={items}
                   onToggleAccept={handleToggleAccept}
+                  onChangeQuantity={handleChangeQuantity}
                 />
               </div>
             </motion.div>
