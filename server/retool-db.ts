@@ -26,23 +26,36 @@ export function getRetoolPool(): pg.Pool {
 }
 
 export async function getWonkaPublishers(): Promise<
-  { id: number; name: string; variations: string[] }[]
+  { id: number; name: string; concern: string | null }[]
 > {
   const pool = getRetoolPool();
 
-  try {
-    const result = await pool.query(
-      `SELECT * FROM wonka_publishers ORDER BY name`
-    );
-    return result.rows.map((row: any) => ({
-      id: row.id,
-      name: row.name || row.publisher_name || row.uitgever || "",
-      variations: row.variations || row.aliases || [],
-    }));
-  } catch (error: any) {
-    console.error("Error fetching Wonka publishers from Retool DB:", error.message);
-    throw error;
-  }
+  const result = await pool.query(
+    `SELECT id, uitgeversnaam, "Concern" FROM "2026-Libris uitgeverslijst" WHERE "In Wonka" = true ORDER BY uitgeversnaam`
+  );
+
+  return result.rows.map((row: any) => ({
+    id: row.id,
+    name: row.uitgeversnaam,
+    concern: row["Concern"] || null,
+  }));
+}
+
+export async function getAllPublishers(): Promise<
+  { id: number; name: string; concern: string | null; inWonka: boolean }[]
+> {
+  const pool = getRetoolPool();
+
+  const result = await pool.query(
+    `SELECT id, uitgeversnaam, "Concern", "In Wonka" FROM "2026-Libris uitgeverslijst" ORDER BY uitgeversnaam`
+  );
+
+  return result.rows.map((row: any) => ({
+    id: row.id,
+    name: row.uitgeversnaam,
+    concern: row["Concern"] || null,
+    inWonka: row["In Wonka"] === true,
+  }));
 }
 
 export async function testRetoolConnection(): Promise<boolean> {

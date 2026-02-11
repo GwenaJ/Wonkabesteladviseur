@@ -1,5 +1,5 @@
 export interface OrderItem {
-  id: string; // Unique ID for React keys
+  id: string;
   isbn: string;
   title: string;
   publisher: string;
@@ -7,44 +7,47 @@ export interface OrderItem {
   isWonka: boolean;
   suggestedQuantity: number;
   reason: string;
-  accepted: boolean; // User accepts the suggestion
+  accepted: boolean;
 }
 
 export interface AnalysisSummary {
   totalRows: number;
   wonkaRows: number;
   recommendationsCount: {
-    decrease: number; // 2 -> 1
-    increase: number; // 3 -> 4
+    decrease: number;
+    increase: number;
   };
-  volumeImpact: number; // Net change in total books
+  volumeImpact: number;
 }
 
 export const WONKA_PUBLISHERS = [
-  "Ambo/Anthos",
+  "Ambo/Anthos B.V.",
+  "Atlas Contact, Uitgeverij",
+  "Bezige Bij b.v., Uitgeverij De",
+  "Bruna Uitgevers B.V., A.W.",
+  "HarperCollins Holland",
+  "Luitingh-Sijthoff B.V., Uitgeverij",
   "Overamstel Uitgevers",
+  "Prometheus, Uitgeverij",
   "Singel Uitgeverijen",
-  "De Bezige Bij",
+  "Uitgeverij Unieboek | Het Spectrum",
   "VBK Media",
-  "Atlas Contact",
-  "Unieboek | Het Spectrum",
-  "A.W. Bruna",
-  "Luitingh-Sijthoff",
   "WPG Kindermedia",
-  "Xander Uitgevers",
-  "Brave New Books",
-  "VBK - Houtekiet",
-  // Variations commonly seen
-  "Bezige Bij",
-  "Ambo Anthos",
+  "Xander Uitgevers B.V.",
+  "Ambo/Anthos",
+  "Atlas Contact",
+  "De Bezige Bij",
+  "BEZIGE BIJ",
+  "A.W. Bruna",
+  "Bruna",
+  "HarperCollins",
+  "Luitingh-Sijthoff",
+  "Luitingh",
   "Singel",
+  "Unieboek | Het Spectrum",
   "Unieboek",
   "Spectrum",
-  "Bruna",
-  "Luitingh",
-  "Sijthoff",
   "WPG",
   "Xander",
-  "Brave New",
-  "Houtekiet"
+  "Prometheus",
 ];
