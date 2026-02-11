@@ -105,7 +105,7 @@ export default function Dashboard() {
       exportToExcel(items, originalFileName);
       toast({
         title: "Download gestart",
-        description: "Het Excel bestand wordt gedownload.",
+        description: "Het bestelbestand wordt gedownload.",
       });
     } catch (error) {
       toast({

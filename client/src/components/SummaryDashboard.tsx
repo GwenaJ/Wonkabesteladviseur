@@ -38,7 +38,7 @@ export function SummaryDashboard({ summary }: SummaryDashboardProps) {
         <Card className="border-l-4 border-l-blue-500 shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <BookOpen className="w-4 h-4" /> Verwerkte Regels
+              <BookOpen className="w-4 h-4" /> Verwerkte regels
             </CardTitle>
           </CardHeader>
           <CardContent>
