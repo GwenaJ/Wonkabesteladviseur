@@ -150,7 +150,7 @@ export default function Dashboard() {
                 Wonka Besteladviseur
               </h1>
               <p className="text-xs text-muted-foreground hidden sm:block">
-                Kostenoptimaal bestellen
+                Kostoptimaal bestellen
               </p>
             </div>
           </div>
@@ -211,15 +211,7 @@ export default function Dashboard() {
                 </h2>
                 <p className="text-gray-500 text-lg">
                   Upload je Excel-bestand en de tool berekent direct waar je
-                  kunt besparen op leveringskosten.{" "}
-                  <a
-                    href="/Input_template.xlsx"
-                    download
-                    className="text-primary underline underline-offset-2 hover:text-primary/80"
-                    data-testid="link-download-template"
-                  >
-                    Zie hier voor het juiste formaat.
-                  </a>
+                  kunt besparen op leveringskosten.
                 </p>
               </div>
 
@@ -232,8 +224,16 @@ export default function Dashboard() {
                 <div className="p-4 rounded-lg bg-white border border-gray-100 shadow-sm">
                   <div className="font-bold text-primary mb-1">Stap 1</div>
                   <div className="text-sm text-gray-600">
-                    Upload je bestellijst (.xlsx of .csv)
-                    Zie hier voor het juiste formaat.
+                    Upload je bestellijst (.xlsx of .csv).{" "}
+                    Zie hier voor het juiste{" "}
+                    <a
+                      href="/Input_template.xlsx"
+                      download
+                      className="text-primary underline underline-offset-2 hover:text-primary/80"
+                      data-testid="link-download-template"
+                    >
+                      formaat
+                    </a>.
                   </div>
                 </div>
                 <div className="p-4 rounded-lg bg-white border border-gray-100 shadow-sm">
