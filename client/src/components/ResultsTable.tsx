@@ -156,7 +156,7 @@ export function ResultsTable({ items, onToggleAccept, onChangeQuantity }: Result
         <div className="flex items-center gap-2 px-1">
           <AlertTriangle className="h-4 w-4 text-amber-500" />
           <span className="text-sm font-medium text-amber-700">
-            {needsAttention.length} titel{needsAttention.length !== 1 ? "s" : ""} met advies — controleer het aantal en bevestig
+            {needsAttention.length} titel{needsAttention.length !== 1 ? "s" : ""} met advies: controleer het aantal en bevestig
           </span>
         </div>
       )}

@@ -252,7 +252,7 @@ export default function Dashboard() {
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900">
-                    Analyse Resultaat
+                    Analyse resultaat
                   </h2>
                   <p className="text-muted-foreground">
                     Controleer de aanbevelingen voordat je downloadt.
@@ -272,7 +272,7 @@ export default function Dashboard() {
                     className="flex-1 sm:flex-none shadow-lg shadow-primary/20"
                   >
                     <Download className="w-4 h-4 mr-2" />
-                    Download Excel
+                    Download Excel bestand
                   </Button>
                 </div>
               </div>
