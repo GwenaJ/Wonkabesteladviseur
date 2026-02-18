@@ -83,7 +83,7 @@ export default function Dashboard() {
       toast({
         title: "Fout bij verwerken",
         description:
-          "Kon het bestand niet lezen. Zorg voor een geldig Excel of CSV bestand.",
+          "Kon het bestand niet lezen. Zorg voor een geldig Excel of CSV bestand met de juiste kolomnamen.",
         variant: "destructive",
       });
     } finally {
@@ -150,7 +150,7 @@ export default function Dashboard() {
                 Wonka Besteladviseur
               </h1>
               <p className="text-xs text-muted-foreground hidden sm:block">
-                Kostenoptimale bestelhoeveelheden
+                Kostenoptimaal bestellen
               </p>
             </div>
           </div>
@@ -211,7 +211,15 @@ export default function Dashboard() {
                 </h2>
                 <p className="text-gray-500 text-lg">
                   Upload je Excel-bestand en de tool berekent direct waar je
-                  kunt besparen op leveringskosten.
+                  kunt besparen op leveringskosten.{" "}
+                  <a
+                    href="/Input_template.xlsx"
+                    download
+                    className="text-primary underline underline-offset-2 hover:text-primary/80"
+                    data-testid="link-download-template"
+                  >
+                    Zie hier voor het juiste formaat.
+                  </a>
                 </p>
               </div>
 
@@ -224,7 +232,8 @@ export default function Dashboard() {
                 <div className="p-4 rounded-lg bg-white border border-gray-100 shadow-sm">
                   <div className="font-bold text-primary mb-1">Stap 1</div>
                   <div className="text-sm text-gray-600">
-                    Upload je bestellijst (.xlsx)
+                    Upload je bestellijst (.xlsx of .csv)
+                    Zie hier voor het juiste formaat.
                   </div>
                 </div>
                 <div className="p-4 rounded-lg bg-white border border-gray-100 shadow-sm">
