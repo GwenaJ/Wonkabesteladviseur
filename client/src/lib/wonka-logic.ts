@@ -74,12 +74,6 @@ function findColumn(headers: string[], candidates: string[]): string | null {
     const lowerHeader = header.toLowerCase().trim();
     if (lowerCandidates.includes(lowerHeader)) return header;
   }
-  for (const header of headers) {
-    const lowerHeader = header.toLowerCase().trim();
-    for (const candidate of lowerCandidates) {
-      if (lowerHeader.includes(candidate) || candidate.includes(lowerHeader)) return header;
-    }
-  }
   return null;
 }
 
@@ -107,7 +101,7 @@ export const analyzeOrder = (file: File): Promise<OrderItem[]> => {
         const isbnCol = findColumn(headers, ["ean", "isbn", "ean/isbn", "isbn/ean", "barcode", "artikelnummer"]);
         const titleCol = findColumn(headers, ["titel", "title", "omschrijving", "boektitel", "artikelomschrijving"]);
         const publisherCol = findColumn(headers, ["uitgever", "publisher", "uitgevernaam", "leverancier"]);
-        const quantityCol = findColumn(headers, ["aantal", "quantity", "qty", "besteld", "bestel", "bestellen", "aant", "ex"]);
+        const quantityCol = findColumn(headers, ["aantal_nieuw", "aantal", "quantity", "qty", "besteld", "bestel", "bestellen", "aant", "ex"]);
 
         console.log("Mapped columns:", { isbn: isbnCol, title: titleCol, publisher: publisherCol, quantity: quantityCol });
 
