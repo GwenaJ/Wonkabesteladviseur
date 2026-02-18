@@ -68,6 +68,21 @@ export const isWonkaPublisher = (publisherName: string): boolean => {
   return results.length > 0 && results[0].score !== undefined && results[0].score < 0.3;
 };
 
+function findColumn(headers: string[], candidates: string[]): string | null {
+  const lowerCandidates = candidates.map(c => c.toLowerCase());
+  for (const header of headers) {
+    const lowerHeader = header.toLowerCase().trim();
+    if (lowerCandidates.includes(lowerHeader)) return header;
+  }
+  for (const header of headers) {
+    const lowerHeader = header.toLowerCase().trim();
+    for (const candidate of lowerCandidates) {
+      if (lowerHeader.includes(candidate) || candidate.includes(lowerHeader)) return header;
+    }
+  }
+  return null;
+}
+
 export const analyzeOrder = (file: File): Promise<OrderItem[]> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -81,16 +96,27 @@ export const analyzeOrder = (file: File): Promise<OrderItem[]> => {
 
         const jsonData: any[] = XLSX.utils.sheet_to_json(worksheet);
 
+        if (jsonData.length === 0) {
+          resolve([]);
+          return;
+        }
+
+        const headers = Object.keys(jsonData[0]);
+        console.log("Detected columns:", headers);
+
+        const isbnCol = findColumn(headers, ["ean", "isbn", "ean/isbn", "isbn/ean", "barcode", "artikelnummer"]);
+        const titleCol = findColumn(headers, ["titel", "title", "omschrijving", "boektitel", "artikelomschrijving"]);
+        const publisherCol = findColumn(headers, ["uitgever", "publisher", "uitgevernaam", "leverancier"]);
+        const quantityCol = findColumn(headers, ["aantal", "quantity", "qty", "besteld", "bestel", "bestellen", "aant", "ex"]);
+
+        console.log("Mapped columns:", { isbn: isbnCol, title: titleCol, publisher: publisherCol, quantity: quantityCol });
+
         const analyzedItems: OrderItem[] = jsonData.map((row, index) => {
-          const isbn =
-            row["EAN"] || row["ISBN"] || row["isbn"] || row["ean"] || "";
-          const title = row["Titel"] || row["titel"] || row["Title"] || "";
-          const publisher =
-            row["Uitgever"] || row["uitgever"] || row["Publisher"] || "";
-          const quantity = parseInt(
-            row["Aantal"] || row["aantal"] || row["Quantity"] || "0",
-            10
-          );
+          const isbn = isbnCol ? String(row[isbnCol] ?? "") : "";
+          const title = titleCol ? String(row[titleCol] ?? "") : "";
+          const publisher = publisherCol ? String(row[publisherCol] ?? "") : "";
+          const rawQty = quantityCol ? row[quantityCol] : 0;
+          const quantity = typeof rawQty === "number" ? rawQty : parseInt(String(rawQty || "0"), 10);
 
           const isWonka = isWonkaPublisher(publisher);
           let suggestedQuantity = quantity;
