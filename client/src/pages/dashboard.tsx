@@ -224,28 +224,20 @@ export default function Dashboard() {
                 <div className="p-4 rounded-lg bg-white border border-gray-100 shadow-sm">
                   <div className="font-bold text-primary mb-1">Stap 1</div>
                   <div className="text-sm text-gray-600">
-                    Upload je bestellijst (.xlsx of .csv).{" "}
-                    Zie hier voor het juiste{" "}
-                    <a
-                      href="/Input_template.xlsx"
-                      download
-                      className="text-primary underline underline-offset-2 hover:text-primary/80"
-                      data-testid="link-download-template"
-                    >
-                      formaat
-                    </a>.
+                    Upload je bestellijst (.xlsx of .csv).
+                    <br />Zie hier voor het juiste formaat.
                   </div>
                 </div>
                 <div className="p-4 rounded-lg bg-white border border-gray-100 shadow-sm">
                   <div className="font-bold text-primary mb-1">Stap 2</div>
                   <div className="text-sm text-gray-600">
-                    Ontvang automatisch advies
+                    Ontvang advies over de optimale bestelaantallen en bevestig de aanbeveling.
                   </div>
                 </div>
                 <div className="p-4 rounded-lg bg-white border border-gray-100 shadow-sm">
                   <div className="font-bold text-primary mb-1">Stap 3</div>
                   <div className="text-sm text-gray-600">
-                    Download de geoptimaliseerde lijst
+                    Download de geoptimaliseerde lijst voor het plaatsen van de bestelling.
                   </div>
                 </div>
               </div>
