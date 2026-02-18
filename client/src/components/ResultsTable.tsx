@@ -11,11 +11,61 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { OrderItem } from "@/lib/types";
 import { Check, X, AlertTriangle } from "lucide-react";
+import { useState } from "react";
 
 interface ResultsTableProps {
   items: OrderItem[];
   onToggleAccept: (id: string) => void;
   onChangeQuantity: (id: string, quantity: number) => void;
+}
+
+function QuantityInput({
+  itemId,
+  value,
+  hasChange,
+  onChangeQuantity,
+}: {
+  itemId: string;
+  value: number;
+  hasChange: boolean;
+  onChangeQuantity: (id: string, quantity: number) => void;
+}) {
+  const [localValue, setLocalValue] = useState(String(value));
+  const [isFocused, setIsFocused] = useState(false);
+
+  const displayValue = isFocused ? localValue : String(value);
+
+  return (
+    <Input
+      type="text"
+      inputMode="numeric"
+      value={displayValue}
+      onFocus={() => {
+        setLocalValue(String(value));
+        setIsFocused(true);
+      }}
+      onChange={(e) => {
+        const raw = e.target.value.replace(/[^0-9]/g, "");
+        setLocalValue(raw);
+        if (raw !== "") {
+          const val = parseInt(raw, 10);
+          if (!isNaN(val) && val >= 0) {
+            onChangeQuantity(itemId, val);
+          }
+        }
+      }}
+      onBlur={() => {
+        setIsFocused(false);
+        if (localValue === "" || isNaN(parseInt(localValue, 10))) {
+          setLocalValue(String(value));
+        }
+      }}
+      className={`w-16 h-8 text-center font-bold text-lg p-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${
+        hasChange ? "text-primary border-primary/40 bg-white" : "text-muted-foreground border-transparent bg-transparent"
+      }`}
+      data-testid={`input-quantity-${itemId}`}
+    />
+  );
 }
 
 export function ResultsTable({ items, onToggleAccept, onChangeQuantity }: ResultsTableProps) {
@@ -68,20 +118,11 @@ export function ResultsTable({ items, onToggleAccept, onChangeQuantity }: Result
         </TableCell>
         <TableCell className="text-center" data-testid={`cell-suggested-qty-${item.id}`}>
           <div className="flex items-center justify-center">
-            <Input
-              type="number"
-              min={0}
+            <QuantityInput
+              itemId={item.id}
               value={item.suggestedQuantity}
-              onChange={(e) => {
-                const val = parseInt(e.target.value, 10);
-                if (!isNaN(val) && val >= 0) {
-                  onChangeQuantity(item.id, val);
-                }
-              }}
-              className={`w-16 h-8 text-center font-bold text-lg p-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${
-                hasChange ? "text-primary border-primary/40 bg-white" : "text-muted-foreground border-transparent bg-transparent"
-              }`}
-              data-testid={`input-quantity-${item.id}`}
+              hasChange={hasChange}
+              onChangeQuantity={onChangeQuantity}
             />
           </div>
         </TableCell>
